@@ -3,11 +3,12 @@ services:
     image: neo4j:5.26-community
     environment:
       NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Defina NEO4J_PASSWORD}"
+      NEO4J_server_directories_import: /lab-data
     ports:
       - "127.0.0.1:7474:7474"
       - "127.0.0.1:7687:7687"
     volumes:
-      - ./data:/var/lib/neo4j/import:ro
+      - ./data:/lab-data:ro
       - ./cypher:/lab:ro
       - graph-data:/data
     healthcheck:
