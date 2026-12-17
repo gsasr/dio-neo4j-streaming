@@ -42,3 +42,20 @@ O ranking usa perfis distintos com sessão concluída. A recomendação segue re
 - Se já houver um volume com outra senha, reutilize a senha original ou inicie com outro nome de projeto Compose para obter um volume separado.
 - Se o CSV estiver indisponível, confirme a montagem de `data/` no diretório de importação e execute a carga no contêiner.
 - A amostra contém quatro perfis, seis títulos, três gêneros e onze sessões.
+
+
+## Evidências de execução
+
+A [validação no GitHub Actions](https://github.com/gsasr/dio-neo4j-streaming/actions/runs/50080108271) executou os scripts em Neo4j Community, repetiu a carga e verificou 24 nós. O artefato de saída do run contém os resultados das consultas.
+
+O caminho abaixo representa os resultados verificados da recomendação para Lia. Em cada coluna, a afinidade passa por um título concluído por ambos os perfis.
+
+```mermaid
+flowchart TD
+    Lia --> Nebulosa[A Nebulosa]
+    Lia --> Farol[Farol de Pedra]
+    Nebulosa --> Noa
+    Farol --> Dani
+    Noa --> Orbita[Órbita do Amanhã]
+    Dani --> Mapa[Mapa das Marés]
+```
