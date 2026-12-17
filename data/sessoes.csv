@@ -1,0 +1,12 @@
+id,perfil,titulo,data,minutos,concluida
+s1,p1,t1,2026-11-01,110,true
+s2,p1,t3,2026-11-02,30,true
+s3,p2,t1,2026-11-02,110,true
+s4,p2,t2,2026-11-03,102,true
+s5,p2,t4,2026-11-05,15,false
+s6,p3,t3,2026-11-03,30,true
+s7,p3,t5,2026-11-06,25,true
+s8,p4,t1,2026-11-04,20,false
+s9,p4,t2,2026-11-06,102,true
+s10,p4,t6,2026-11-07,60,true
+s11,p1,t1,2026-11-08,8,false

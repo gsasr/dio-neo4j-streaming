@@ -1,0 +1,36 @@
+name: Validar grafo no Neo4j
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  neo4j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEO4J_PASSWORD: fixture-neo4j-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir Neo4j e carregar a amostra duas vezes
+        run: |
+          docker compose up -d --wait
+          for attempt in 1 2; do
+            docker compose exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" -f /lab/01-carga.cypher
+          done
+      - name: Conferir modelo e consultas
+        run: |
+          mkdir -p evidencias
+          docker compose exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" --format plain 'MATCH (n) RETURN count(n) AS nos' > evidencias/modelo.txt
+          docker compose exec -T neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" --format plain -f /lab/02-consultas.cypher > evidencias/consultas.txt
+          python - <<'PY'
+          from pathlib import Path
+          modelo = Path("evidencias/modelo.txt").read_text()
+          resultados = Path("evidencias/consultas.txt").read_text()
+          assert modelo.splitlines()[-1].strip() == "24", modelo
+          assert any("Ficção científica" in line and "452" in line for line in resultados.splitlines()), resultados
+          assert resultados.rsplit("sugerido", 1)[1].count('"Mapa das Marés"') == 1, resultados
+          assert resultados.rsplit("sugerido", 1)[1].count('"Órbita do Amanhã"') == 1, resultados
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saida-neo4j
+          path: evidencias/

@@ -1,0 +1,19 @@
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Defina NEO4J_PASSWORD}"
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - ./data:/var/lib/neo4j/import:ro
+      - ./cypher:/lab:ro
+      - graph-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$$(printenv NEO4J_AUTH | cut -d/ -f2-)\" 'RETURN 1' >/dev/null"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+volumes:
+  graph-data:
